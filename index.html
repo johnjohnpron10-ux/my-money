@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b4a"><meta name="description" content="My Money — private, offline-first personal finance manager"><link rel="manifest" href="manifest.webmanifest"><title>My Money</title>
+<style>
+:root{--navy:#142b4a;--navy2:#1c3d63;--blue:#3978bd;--ink:#172638;--muted:#718096;--line:#e5eaf0;--bg:#f4f7fb;--card:#fff;--green:#16845b;--red:#c34e52;--amber:#b7791f;--radius:17px;--shadow:0 8px 28px rgba(21,43,74,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#70a8e4,#2d69a7);display:grid;place-items:center;font-weight:800;font-size:19px}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:#aebfd3;font-size:11px}.nav-label{color:#8ea5bf;text-transform:uppercase;font-size:10px;letter-spacing:1.3px;padding:0 10px;margin:4px 0}.nav{display:grid;gap:4px;overflow:auto}.nav button{border:0;background:transparent;color:#c8d5e4;text-align:left;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#29496c;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:13px;border:1px solid #355372;border-radius:13px;color:#b9c9da;font-size:11px}.side-bottom b{color:#fff;display:block;margin-bottom:3px}.main{min-width:0}.topbar{height:72px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-size:15px;margin-left:8px}.top-actions{display:flex;align-items:center;gap:12px}.period{background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:#526277;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e2edf8;color:var(--navy);display:grid;place-items:center;font-weight:700}.content{padding:30px 34px 54px;max-width:1500px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:23px}.page-head h1{margin:0;font-size:25px;letter-spacing:-.6px}.page-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.btn{border:1px solid var(--line);background:#fff;color:#34465c;padding:9px 13px;border-radius:10px;font-weight:600;font-size:12px}.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn.soft{background:#edf4fb;color:#245b91;border-color:#dce9f6}.btn.danger{color:var(--red);border-color:#f0d5d6;background:#fff}.btn.small{padding:6px 9px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:#edf4fb;display:grid;place-items:center;color:#2b649b}.stat-value{font-size:24px;font-weight:750;letter-spacing:-.6px;margin:12px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.two-col{grid-template-columns:1.35fr 1fr}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 0 13px}.section-title h2{font-size:15px;margin:0}.section-title span{font-size:11px;color:var(--muted)}.chart-wrap{height:220px;display:flex;align-items:end;gap:12px;padding:18px 4px 0}.bar-group{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar-pair{height:100%;width:100%;display:flex;align-items:end;justify-content:center;gap:4px}.bar{width:25%;min-width:8px;border-radius:5px 5px 2px 2px;background:#9bbbe0}.bar.exp{background:#d9e3ee}.bar-label{font-size:10px;color:var(--muted)}.legend{display:flex;gap:15px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#9bbbe0}.dot.gray{background:#d9e3ee}.list{display:grid;gap:0}.list-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #eef1f5}.list-row:last-child{border-bottom:0}.list-icon{width:36px;height:36px;border-radius:11px;background:#f0f4f8;display:grid;place-items:center;font-size:16px}.list-main{min-width:0;flex:1}.list-main b{display:block;font-size:12px}.list-main small{color:var(--muted);font-size:10px}.list-amount{font-weight:700;font-size:12px;text-align:right}.muted{color:var(--muted)}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:650;background:#eef3f8;color:#53677c}.pill.green{background:#e7f5ee;color:#16845b}.pill.red{background:#fbecee;color:#b54850}.pill.amber{background:#fff5df;color:#9a6816}.progress{height:7px;background:#edf1f5;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:#4e91c9;border-radius:20px}.table-card{padding:0;overflow:hidden}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:15px;border-bottom:1px solid var(--line)}.search{min-width:190px;flex:1}.field, input,select,textarea{border:1px solid #dfe6ee;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);outline:none}.field:focus,input:focus,select:focus,textarea:focus{border-color:#79a8d5;box-shadow:0 0 0 3px #e9f2fb}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;color:#7b8999;background:#fafbfd;font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px 15px;font-weight:650}td{padding:13px 15px;border-top:1px solid #eef1f5;font-size:12px}td strong{font-size:12px}tr:hover td{background:#fcfdff}.empty{text-align:center;padding:38px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:4px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-group{display:grid;gap:5px}.form-group.full{grid-column:1/-1}.form-group label{font-size:11px;color:#637286;font-weight:650}.form-group input,.form-group select,.form-group textarea{width:100%}.form-group textarea{min-height:72px;resize:vertical}.modal-backdrop{position:fixed;inset:0;background:rgba(13,28,47,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:18px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px rgba(0,0,0,.2)}.modal-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal-head h3{margin:0;font-size:16px}.modal-body{padding:20px 22px}.modal-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.close{border:0;background:transparent;font-size:22px;color:#738194}.notice{padding:12px 14px;border-radius:11px;background:#f0f6fc;color:#45627f;font-size:11px;margin-bottom:15px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef1f5}.setting-row:last-child{border:0}.setting-row b{font-size:12px;display:block}.setting-row small{font-size:10px;color:var(--muted)}.mobile-nav{display:none}.hide{display:none!important}.tag{font-size:10px;color:#64748b;background:#f1f5f9;padding:3px 7px;border-radius:6px;margin-right:3px}.kpi{font-size:11px;color:var(--muted)}.report-number{font-size:22px;font-weight:750}.split{display:flex;justify-content:space-between;gap:12px;align-items:center}.ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(#4d8bc4 0 72%,#e8eef4 72%);display:grid;place-items:center}.ring:after{content:"";width:78px;height:78px;background:white;border-radius:50%}.ring-wrap{display:flex;align-items:center;gap:20px}.file-drop{border:1px dashed #b9c8d8;padding:22px;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:22px;right:22px;background:#173452;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:50;font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.content{padding:24px}.sidebar{width:220px}.app{grid-template-columns:220px 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.topbar{height:60px;padding:0 16px}.top-actions .period{display:none}.content{padding:20px 14px 90px}.page-head{align-items:center}.page-head h1{font-size:21px}.page-head p{font-size:11px}.stats{gap:10px}.card{padding:14px;border-radius:14px}.stat-value{font-size:20px}.three-col,.settings-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px rgba(20,43,74,.06)}.mobile-nav button{border:0;background:none;color:#718096;font-size:9px;display:grid;justify-items:center;gap:3px;min-width:56px;flex:1}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:#1d5d98}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.page-head .btn{padding:8px 10px}.toolbar{padding:10px}.search{min-width:130px}.topbar .crumb{font-size:0}.topbar .crumb b{font-size:14px;margin:0}}
+@media print{body{background:#fff!important}.sidebar,.topbar,.mobile-nav,.page-head,.card:not(:has(#receiptPrint)),#receiptPrint~*,button,.toast{display:none!important}.app{display:block!important}.main{display:block!important}.content{padding:0!important;margin:0!important;max-width:none!important}.grid.two-col{display:block!important}.card:has(#receiptPrint){display:block!important;border:0!important;box-shadow:none!important;padding:0!important}.card:has(#receiptPrint)>.section-title{display:none!important}#receiptPrint{display:block!important;width:80mm;max-width:100%;margin:0 auto;padding:8mm;background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important;font-family:Arial,sans-serif!important}.receipt-paper *{color:#111!important}@page{size:80mm auto;margin:5mm}}.shared-receipt-mode .sidebar,.shared-receipt-mode .topbar,.shared-receipt-mode .mobile-nav{display:none!important}.shared-receipt-mode .app{display:block!important}.shared-receipt-mode .content{max-width:620px;margin:20px auto;padding:12px}.receipt-paper{border:1px solid #e2e8f0;border-radius:10px;padding:22px;max-width:420px;margin:0 auto;background:#fff;color:#172638;min-height:390px}
+</style>
+</head>
+<body>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">₱</div><div><strong>My Money</strong><small>Personal finance</small></div></div><div class="nav"><button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button data-page="transactions"><span class="ico">↔</span>Transactions</button><button data-page="accounts"><span class="ico">▣</span>Account</button><button data-page="debts"><span class="ico">↘</span>Debt Tracker</button><button data-page="receipt"><span class="ico">▤</span>Printable Receipt</button><button data-page="reports"><span class="ico">▥</span>Report</button><button data-page="settings"><span class="ico">⚙</span>Settings</button></div><div class="side-bottom"><b>Private by design</b>Stored on this device. No account or cloud connection required.</div></aside>
+<main class="main"><header class="topbar"><div class="crumb">MY MONEY <b id="topTitle">Dashboard</b></div><div class="top-actions"><span class="period" id="periodLabel">Financial period · 15 Nov – 14 Dec</span><div class="avatar">J</div></div></header><div class="content" id="view"></div></main></div>
+<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>▦</span>Dashboard</button><button data-page="transactions"><span>↔</span>Transactions</button><button data-page="accounts"><span>▣</span>Account</button><button data-page="debts"><span>↘</span>Debt</button><button data-page="receipt"><span>▤</span>Receipt</button><button data-page="reports"><span>▥</span>Report</button><button data-page="settings"><span>⚙</span>Settings</button></nav>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add record</h3><button class="close" id="modalClose">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn" id="modalCancel">Cancel</button><button class="btn primary" id="modalSave">Save record</button></div></div></div><div class="toast" id="toast"></div>
+<script>/* QR Code generator bundled locally for offline receipt QR codes. Original QRCode.js by Kazuhiko Arase, MIT license. */(function(){'use strict';var modules={};
+modules["./QR8bitByte"]=function(require,module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules["./QRBitBuffer"]=function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules["./QRErrorCorrectLevel"]=function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules["./QRMaskPattern"]=function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules["./QRMath"]=function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules["./QRMode"]=function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules["./QRPolynomial"]=function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules["./QRRSBlock"]=function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules["./QRUtil"]=function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules["./index"]=function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+var cache={};function req(id){if(cache[id])return cache[id].exports;if(!modules[id])throw new Error('QR module not found: '+id);var m={exports:{}};cache[id]=m;modules[id](req,m,m.exports);return m.exports;}window.MoneyQRCode=req('./index');window.MoneyQRECC=req('./QRErrorCorrectLevel');})();</script>
+<script>
+(()=>{'use strict';
+const DB_NAME='my-money-db',DB_VERSION=1,STORE='records';let db=null,activePage='dashboard',modalSaveFn=null,activePublishedUrl='';
+const collections=['accounts','transactions','budgets','jars','goals','debts','cards','bills','assets','documents','audit','trash','settings','reconciliations','receipts'];
+const defaults={accounts:[],transactions:[],budgets:[],jars:[],goals:[],debts:[],cards:[],bills:[],assets:[],documents:[],audit:[],trash:[],settings:{currency:'PHP',theme:'light',financialStart:15,weekStart:'Sunday',dateFormat:'DD/MM/YYYY',numberFormat:'1,234,567.89',timezone:'Asia/Manila',categories:['Food & Groceries','Transportation','Housing','Utilities','Healthcare','Shopping','Family','Education','Entertainment','Personal Care','Subscriptions','Travel','Salary','Freelance','Other Income','Other Expense'],tags:[]},reconciliations:[],receipts:[]};let state={...defaults};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);const today=()=>new Date().toISOString().slice(0,10);const money=(n,c='PHP')=>new Intl.NumberFormat('en-PH',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n)||0);const num=n=>Number(n)||0;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dateFmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}let req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{let d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'key'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function load(){try{db=await openDB();if(db){let rows=await new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});rows.forEach(x=>{if(x.key in state)state[x.key]=x.value})}else{let raw=localStorage.getItem('my-money-data');if(raw)state={...state,...JSON.parse(raw)}}}catch(e){console.warn(e);toast('Local storage unavailable; using temporary session data.')} }
+async function persist(key){try{if(db)await new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({key,value:state[key]});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});else localStorage.setItem('my-money-data',JSON.stringify(state))}catch(e){toast('Could not save. Check device storage.');throw e}}
+async function saveCollection(key,record,action='create'){let arr=state[key];let now=new Date().toISOString();if(action==='update'){let i=arr.findIndex(x=>x.id===record.id);if(i>=0){let old={...arr[i]};arr[i]={...arr[i],...record,updatedAt:now};record=arr[i];audit(key,record.id,'Updated',old,arr[i]);}}else{record={...record,id:record.id||uid(),createdAt:record.createdAt||now};arr.unshift(record);audit(key,record.id,'Created',null,record)}await persist(key);render();return record}
+function audit(collection,id,action,before,after){state.audit.unshift({id:uid(),collection,recordId:id,action,before,after,at:new Date().toISOString()});persist('audit')}
+async function removeRecord(key,id){let item=state[key].find(x=>x.id===id);if(!item)return;state[key]=state[key].filter(x=>x.id!==id);state.trash.unshift({id:uid(),collection:key,record:item,deletedAt:new Date().toISOString()});audit(key,id,'Moved to Recycle Bin',item,null);await persist(key);await persist('trash');render();toast('Moved to Recycle Bin')}
+async function restoreTrash(id){let item=state.trash.find(x=>x.id===id);if(!item)return;state[item.collection].unshift(item.record);state.trash=state.trash.filter(x=>x.id!==id);audit(item.collection,item.record.id,'Restored',null,item.record);await persist(item.collection);await persist('trash');await persist('audit');render();toast('Record restored')}
+const total=(arr,fn)=>arr.reduce((a,x)=>a+fn(x),0);const accountBalance=a=>{let base=num(a.openingBalance);return base+total(state.transactions.filter(t=>t.accountId===a.id||t.toAccountId===a.id),t=>t.accountId===a.id?(t.type==='income'?num(t.amount):t.type==='expense'||t.type==='transfer'? -num(t.amount):t.type==='deposit'?num(t.amount):t.type==='withdrawal'?-num(t.amount):0):(t.type==='transfer'?num(t.amount):0))};
+function financialPeriod(){let d=new Date(),start=Number(state.settings.financialStart||15),end=new Date(d.getFullYear(),d.getMonth(),start);if(d.getDate()<start)end.setMonth(end.getMonth()-1);let next=new Date(end.getFullYear(),end.getMonth()+1,start-1);return `${end.toLocaleDateString('en',{day:'numeric',month:'short'})} – ${next.toLocaleDateString('en',{day:'numeric',month:'short'})}`}
+function sums(){let period=financialPeriod();let now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),Number(state.settings.financialStart||15));if(now<start)start.setMonth(start.getMonth()-1);let tx=state.transactions.filter(t=>new Date(t.date+'T00:00:00')>=start);let income=total(tx.filter(t=>t.type==='income'),t=>num(t.amount)),expense=total(tx.filter(t=>t.type==='expense'),t=>num(t.amount));let assets=total(state.accounts,a=>Math.max(0,accountBalance(a)))+total(state.assets,a=>num(a.currentValue))+total(state.jars.filter(j=>!j.accountId),j=>num(j.balance));let liabilities=total(state.debts,d=>num(d.balance))+total(state.cards,c=>num(c.balance));return{income,expense,net:income-expense,assets,liabilities,worth:assets-liabilities,accountTotal:total(state.accounts,a=>accountBalance(a))}}
+function pageHead(title,desc,action=''){return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function stat(label,value,icon,foot='',cls=''){return `<div class="card"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value ${cls}">${value}</div><div class="stat-foot">${foot}</div></div>`}
+function empty(title,desc){return `<div class="empty"><b>${title}</b>${desc}</div>`}
+function table(headers,rows){return `<div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||''}</tbody></table></div>`}
+function transactionRows(items){return items.map(t=>{let acc=state.accounts.find(a=>a.id===t.accountId);return `<tr><td>${dateFmt(t.date)}</td><td><strong>${esc(t.description||t.category||'Transaction')}</strong><div class="muted">${esc(t.category||'Uncategorized')} ${t.tags?.length?'<span class="tag">'+esc(t.tags.join(', '))+'</span>':''}</div></td><td>${esc(acc?.name||'—')}</td><td><span class="pill ${t.type==='income'?'green':t.type==='expense'?'red':''}">${esc(t.type)}</span></td><td class="${t.type==='income'?'positive':t.type==='expense'?'negative':''}"><b>${t.type==='income'?'+':t.type==='expense'?'-':''}${money(t.amount,t.currency||'PHP')}</b></td><td><button class="btn small" data-edit="transactions" data-id="${t.id}">Edit</button> <button class="btn small danger" data-delete="transactions" data-id="${t.id}">×</button></td></tr>`}).join('')}
+function dashboard(){let s=sums(),recent=state.transactions.slice(0,5),accounts=state.accounts.slice(0,4),budgets=state.budgets.slice(0,3);return `${pageHead('Dashboard','Your money at a glance.',`<button class="btn primary" data-action="new-transaction">＋ Add transaction</button>`)}<div class="grid stats">${stat('Total balance',money(s.accountTotal),'▣','Across your accounts')}${stat('Income',money(s.income),'↙','This financial period','positive')}${stat('Expenses',money(s.expense),'↗','This financial period','negative')}${stat('Remaining',money(s.net),'₱','Income less expenses',s.net>=0?'positive':'negative')}</div><div class="grid two-col"><div class="card"><div class="section-title"><h2>Recent transactions</h2><button class="btn small" data-page="transactions">View all</button></div>${recent.length?`<div class="list">${recent.map(t=>`<div class="list-row"><div class="list-icon">${t.type==='income'?'↙':t.type==='expense'?'↗':'⇄'}</div><div class="list-main"><b>${esc(t.description||t.category||t.type)}</b><small>${dateFmt(t.date)} · ${esc(t.category||t.type)}</small></div><div class="list-amount ${t.type==='income'?'positive':t.type==='expense'?'negative':''}">${t.type==='income'?'+':t.type==='expense'?'-':''}${money(t.amount,t.currency||'PHP')}</div></div>`).join('')}</div>`:empty('No transactions yet','Add your first income or expense to get started.')}</div><div class="card"><div class="section-title"><h2>My accounts</h2><button class="btn small" data-page="accounts">View all</button></div>${accounts.length?`<div class="list">${accounts.map(a=>`<div class="list-row"><div class="list-icon">${a.type==='E-wallet'?'📱':a.type==='Cash'?'💵':'🏦'}</div><div class="list-main"><b>${esc(a.name)}</b><small>${esc(a.type)}</small></div><div class="list-amount">${money(accountBalance(a),a.currency||'PHP')}</div></div>`).join('')}</div>`:empty('No accounts yet','Add your cash, bank, or e-wallet account.')}</div></div>${budgets.length?`<div class="card" style="margin-top:16px"><div class="section-title"><h2>Budget overview</h2><span>This financial period</span></div>${budgets.map(b=>{let spent=total(state.transactions.filter(t=>t.type==='expense'&&t.category===b.category),t=>num(t.amount)),pct=Math.min(100,b.amount?spent/b.amount*100:0);return `<div style="margin:13px 0"><div class="split"><b style="font-size:12px">${esc(b.category)}</b><span class="kpi">${money(spent)} / ${money(b.amount)}</span></div><div class="progress" style="margin-top:7px"><span style="width:${pct}%"></span></div></div>`}).join('')}</div>`:''}`}
+
+function transactionsPage(){return `${pageHead('Transactions','All income, expenses, transfers, and account activity.',`<button class="btn primary" data-action="new-transaction">＋ Add transaction</button>`)}<div class="card table-card"><div class="toolbar"><input class="search" placeholder="Search description, category, tags..." data-search="transactions"><select class="field" id="txType"><option value="">All types</option><option>income</option><option>expense</option><option>transfer</option><option>deposit</option><option>withdrawal</option></select><input class="field" type="date" id="txFrom"><input class="field" type="date" id="txTo"></div><div id="txTable">${state.transactions.length?table(['Date','Description','Account','Type','Amount','Actions'],transactionRows(state.transactions)):empty('No transactions yet','Add income, expenses, or transfers to begin.')}</div></div>`}
+function genericPage(key,title,desc,columns,headers,rowFn,extra=''){let items=state[key]||[];let addLabel=key==='accounts'?'Add account':key==='debts'?'Add debt':'Add record';let rows=items.map(item=>rowFn(item)).join('');return `${pageHead(title,desc,`<button class="btn primary" data-add="${key}">＋ ${addLabel}</button>`)}${extra||''}<div class="card table-card">${items.length?table(headers,rows):empty(`No ${title.toLowerCase()} yet`,`Add your first ${key==='accounts'?'account':key==='debts'?'debt or loan':'record'} to get started.`)}</div>`}
+function accountsPage(){return genericPage('accounts','Accounts','Manage cash, bank accounts, e-wallets, and savings accounts.',['name','type','currency','openingBalance'],['Account','Type','Currency','Current balance','Actions'],a=>`<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.type)}</td><td>${esc(a.currency||'PHP')}</td><td><b>${money(accountBalance(a),a.currency||'PHP')}</b></td><td><button class="btn small" data-edit="accounts" data-id="${a.id}">Edit</button> <button class="btn small danger" data-delete="accounts" data-id="${a.id}">×</button></td></tr>`,`<div class="notice">Balances are calculated from opening balances and recorded transactions. Reconcile an account by comparing it with your actual statement balance.</div>`)}
+function budgetsPage(){return `${pageHead('Budgets','Set spending limits for your custom categories.',`<button class="btn primary" data-add="budgets">＋ Add budget</button>`)}<div class="grid three-col">${state.budgets.map(b=>{let spent=total(state.transactions.filter(t=>t.type==='expense'&&t.category===b.category),t=>num(t.amount)),pct=b.amount?spent/b.amount*100:0;return `<div class="card"><div class="split"><b>${esc(b.category)}</b><span class="pill ${pct>100?'red':pct>80?'amber':'green'}">${Math.round(pct)}%</span></div><div class="stat-value">${money(Math.max(0,b.amount-spent))}</div><div class="kpi">Remaining of ${money(b.amount)}</div><div class="progress" style="margin:13px 0"><span style="width:${Math.min(100,pct)}%;background:${pct>100?'#c34e52':''}"></span></div><div class="split"><small class="muted">Spent ${money(spent)}</small><button class="btn small" data-edit="budgets" data-id="${b.id}">Edit</button></div></div>`}).join('')}</div>${!state.budgets.length?`<div class="card">${empty('No budgets created','Add a monthly category budget to start tracking.')}</div>`:''}`}
+function savingsPage(){return `${pageHead('Savings & Goals','Track savings jars and simple financial goals.',`<button class="btn" data-add="goals">＋ New goal</button> <button class="btn primary" data-add="jars">＋ New jar</button>`)}<div class="section-title"><h2>Savings jars</h2><span>${state.jars.length} jars</span></div><div class="grid three-col">${state.jars.map(j=>`<div class="card"><div class="split"><b>${esc(j.name)}</b><span class="pill">${j.accountId?'Linked':'Virtual'}</span></div><div class="stat-value">${money(j.balance)}</div><div class="kpi">${j.target?`Target ${money(j.target)}`:'No target set'}</div>${j.target?`<div class="progress" style="margin:12px 0"><span style="width:${Math.min(100,j.balance/j.target*100)}%"></span></div>`:''}<div style="display:flex;gap:6px;margin-top:12px"><button class="btn small" data-jar="contribute" data-id="${j.id}">Add funds</button><button class="btn small" data-jar="withdraw" data-id="${j.id}">Withdraw</button><button class="btn small" data-edit="jars" data-id="${j.id}">Edit</button></div></div>`).join('')}</div>${!state.jars.length?`<div class="card">${empty('No savings jars','Create virtual jars or link a jar to an account.')}</div>`:''}<div class="section-title" style="margin-top:25px"><h2>Financial goals</h2><span>${state.goals.length} goals</span></div><div class="grid two-col">${state.goals.map(g=>`<div class="card"><div class="split"><b>${esc(g.name)}</b><span class="pill">${g.target?Math.round(g.current/g.target*100):0}%</span></div><div class="stat-value">${money(g.current)} <small class="muted" style="font-size:12px">of ${money(g.target)}</small></div><div class="progress"><span style="width:${Math.min(100,g.current/g.target*100)}%"></span></div><div class="split" style="margin-top:12px"><small class="muted">${g.deadline?'Due '+dateFmt(g.deadline):'No deadline'}</small><button class="btn small" data-edit="goals" data-id="${g.id}">Edit</button></div></div>`).join('')}</div>${!state.goals.length?`<div class="card">${empty('No goals yet','Create a goal and track your progress.')}</div>`:''}`}
+function debtsPage(){return genericPage('debts','Debts & Loans','Track principal, interest, installments, and outstanding balances.',['name','principal','balance','rate','payment','dueDate'],['Loan','Original principal','Outstanding','Rate','Monthly payment','Actions'],d=>`<tr><td><strong>${esc(d.name)}</strong><div class="muted">${esc(d.lender||'')}</div></td><td>${money(d.principal)}</td><td><b>${money(d.balance)}</b></td><td>${num(d.rate)}%</td><td>${money(d.payment)}<div class="muted">${(d.paymentHistory||[]).length} payments recorded</div></td><td><button class="btn small" data-pay-debt="${d.id}">Record payment</button> <button class="btn small" data-edit="debts" data-id="${d.id}">Edit</button> <button class="btn small danger" data-delete="debts" data-id="${d.id}">×</button></td></tr>`)}
+function cardsPage(){return genericPage('cards','Credit Cards','Track credit limits, statements, utilization, and payments.',['name','limit','balance','closingDay','dueDay','rate'],['Card','Credit limit','Outstanding','Available credit','Statement / Due','Actions'],c=>`<tr><td><strong>${esc(c.name)}</strong><div class="muted">${esc(c.bank||'')}</div></td><td>${money(c.limit)}</td><td><b>${money(c.balance)}</b></td><td>${money(Math.max(0,num(c.limit)-num(c.balance)))}</td><td>${c.closingDay||'—'} / ${c.dueDay||'—'}</td><td><button class="btn small" data-card-payment="${c.id}">Payment</button> <button class="btn small" data-edit="cards" data-id="${c.id}">Edit</button></td></tr>`)}
+function billsPage(){return genericPage('bills','Bills & Subscriptions','Track recurring bills, due dates, amounts, and payment status.',['name','amount','dueDate','frequency','status'],['Bill','Amount','Due date','Frequency','Status','Actions'],b=>`<tr><td><strong>${esc(b.name)}</strong></td><td>${money(b.amount)}</td><td>${dateFmt(b.dueDate)}</td><td>${esc(b.frequency||'Monthly')}</td><td><span class="pill ${b.status==='Paid'?'green':'amber'}">${esc(b.status||'Upcoming')}</span></td><td><button class="btn small" data-paid="${b.id}">Mark paid</button> <button class="btn small" data-edit="bills" data-id="${b.id}">Edit</button></td></tr>`)}
+function assetsPage(){return genericPage('assets','Assets & Investments','Track property, vehicles, valuables, and investment holdings.',['name','type','purchasePrice','currentValue','purchaseDate'],['Asset / investment','Type','Purchase price','Current value','Change','Actions'],a=>{let diff=num(a.currentValue)-num(a.purchasePrice);return `<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.type)}</td><td>${money(a.purchasePrice)}</td><td><b>${money(a.currentValue)}</b></td><td class="${diff>=0?'positive':'negative'}">${diff>=0?'+':''}${money(diff)}</td><td><button class="btn small" data-edit="assets" data-id="${a.id}">Edit</button> <button class="btn small danger" data-delete="assets" data-id="${a.id}">×</button></td></tr>`})}
+function receiptPage(){let latest=state.receipts.slice(0,8);let accountOptions=['',...state.accounts.map(a=>a.id)];return `${pageHead('Printable Receipt','Create income receipts or expense payment records. Add a QR code that contains the receipt details.',`<button class="btn" data-action="clear-receipt">Clear form</button>`)}<div class="grid two-col"><div class="card"><div class="section-title"><h2>Receipt details</h2><span>Income or expense</span></div><div class="notice">Create a receipt manually, or select an existing income / expense transaction to fill it automatically.</div><div class="form-grid"><div class="form-group full"><label>Generate from existing transaction</label><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="receiptSourceTransaction" style="flex:1;min-width:180px"><option value="">Choose a transaction…</option>${state.transactions.filter(t=>['income','expense'].includes(t.type)).map(t=>`<option value="${t.id}">${dateFmt(t.date)} · ${t.type.toUpperCase()} · ${esc(t.description||t.category||'Transaction')} · ${money(t.amount,t.currency||'PHP')}</option>`).join('')}</select><button type="button" class="btn soft" data-action="load-transaction-receipt">Use transaction</button></div></div></div><input type="hidden" name="receiptId"><input type="hidden" name="receiptSourceTransactionId"><div class="form-grid">${field('receiptType','Receipt type','select','income',{options:['income','expense']})}${field('receiptNumber','Receipt number','text','')}${field('receiptBusiness','Business / sender','text',state.settings.receiptBusinessName||'',{full:true})}${field('receiptAddress','Address','text',state.settings.receiptBusinessAddress||'',{full:true})}${field('receiptDate','Date','date',today())}${field('receiptCustomer','Received from / Paid to','text','',{full:true})}${field('receiptPayment','Payment method','select','Cash',{options:['Cash','Bank transfer','GCash','Maya','Card','Other']})}${field('receiptAccountId','Account (for linked transaction)','select','',{options:accountOptions})}${field('receiptCategory','Income / expense category','text','Other')}${field('receiptNotes','Notes','textarea','',{full:true})}</div><div class="section-title" style="margin-top:18px"><h2>Items</h2><button class="btn small" data-action="add-receipt-item">＋ Add item</button></div><div id="receiptItems" class="list"><div class="receipt-item form-grid"><div class="form-group full"><label>Item / description</label><input data-item-desc placeholder="Product or service"></div><div class="form-group"><label>Quantity</label><input data-item-qty type="number" min="0.01" step="0.01" value="1"></div><div class="form-group"><label>Unit price</label><input data-item-price type="number" min="0" step="0.01" value="0"></div></div></div><div class="form-grid" style="margin-top:12px">${field('receiptDiscount','Discount','number','0')}${field('receiptTax','Tax / other charges','number','0')}</div><div class="split" style="padding:14px 0;margin-top:8px;border-top:1px solid var(--line)"><b>Total</b><strong id="receiptTotal" style="font-size:21px">₱0.00</strong></div><div class="notice">Save receipt only, or save it and create a linked income/expense transaction. Linked transactions are protected against duplicate posting.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-action="print-receipt">Print / Save PDF</button><button class="btn" data-action="save-receipt">Save receipt</button><button class="btn soft" data-action="save-receipt-transaction">Save + add transaction</button><button class="btn" data-action="publish-receipt">Publish QR receipt</button></div><small class="muted">Publishing sends only this receipt to Supabase so another phone can open its formatted web page.</small></div><div class="card"><div class="section-title"><h2>Receipt preview</h2><span>Print-ready · 80mm</span></div><div id="receiptPrint" class="receipt-paper"><div style="text-align:center;border-bottom:1px dashed #aab3bd;padding-bottom:14px"><h2 id="rpBusiness" style="margin:0 0 5px">YOUR BUSINESS</h2><div id="rpAddress" style="font-size:12px;color:#64748b">Business address</div><h3 id="rpTitle" style="letter-spacing:2px;margin:16px 0 4px">INCOME RECEIPT</h3><small id="rpNumber">Receipt No. —</small></div><div style="padding:14px 0;border-bottom:1px dashed #aab3bd;font-size:13px"><div class="split"><span>Date</span><b id="rpDate">${dateFmt(today())}</b></div><div class="split" style="margin-top:7px"><span id="rpPartyLabel">Received from</span><b id="rpCustomer">—</b></div><div id="rpItems" style="margin-top:14px"></div></div><div class="split" style="padding:8px 0;font-size:12px"><span>Subtotal</span><b id="rpSubtotal">₱0.00</b></div><div class="split" style="padding:4px 0;font-size:12px"><span>Discount</span><b id="rpDiscount">₱0.00</b></div><div class="split" style="padding:4px 0;font-size:12px"><span>Tax / charges</span><b id="rpTax">₱0.00</b></div><div class="split" style="padding:13px 0;border-top:1px dashed #aab3bd;border-bottom:1px dashed #aab3bd"><b id="rpTotalLabel">TOTAL RECEIVED</b><strong id="rpAmount" style="font-size:22px">₱0.00</strong></div><div class="split" style="padding:10px 0;font-size:12px"><span>Payment method</span><b id="rpPayment">Cash</b></div><div id="rpNotes" style="font-size:11px;color:#64748b;white-space:pre-wrap"></div><div style="text-align:center;padding-top:14px"><div id="rpQr" style="display:inline-block"></div><div style="font-size:9px;color:#64748b;margin-top:5px">SCAN TO OPEN THE FULL RECEIPT</div><a id="rpQrLink" href="#" target="_blank" rel="noopener" style="display:none;font-size:10px;margin-top:5px">Open receipt viewer</a></div><div style="text-align:center;border-top:1px dashed #aab3bd;margin-top:14px;padding-top:12px;font-size:11px;color:#64748b">Thank you.</div></div></div></div>${latest.length?`<div class="card" style="margin-top:16px"><div class="section-title"><h2>Saved receipts</h2><span>${state.receipts.length} saved</span></div>${table(['Receipt','Type','Date','Customer / supplier','Amount','Actions'],latest.map(r=>`<tr><td><b>${esc(r.number||'Receipt')}</b><div class="muted">${esc(r.business||'')}</div></td><td><span class="pill ${r.type==='income'?'green':'red'}">${esc(r.type||'income')}</span></td><td>${dateFmt(r.date)}</td><td>${esc(r.customer||'—')}</td><td>${money(r.amount)}</td><td><button class="btn small" data-receipt-load="${r.id}">Load</button> <button class="btn small danger" data-delete="receipts" data-id="${r.id}">×</button></td></tr>`).join(''))}</div>`:''}`}
+
+function reportsPage(){let s=sums(),cats=[...new Set(state.transactions.filter(t=>t.type==='expense').map(t=>t.category||'Uncategorized'))].map(c=>({c,v:total(state.transactions.filter(t=>t.type==='expense'&&t.category===c),t=>num(t.amount))})).sort((a,b)=>b.v-a.v);return `${pageHead('Reports & Analytics','A clear view of your recorded financial activity.',`<button class="btn" data-export="csv">Export transactions CSV</button> <button class="btn primary" data-export="json">Full backup</button>`)}<div class="grid stats">${stat('Total income',money(s.income),'↙')}${stat('Total expenses',money(s.expense),'↗')}${stat('Net cash flow',money(s.net),'⇄','',''+(s.net>=0?'positive':'negative'))}${stat('Net worth',money(s.worth),'◈')}</div><div class="grid two-col"><div class="card"><div class="section-title"><h2>Expense categories</h2><span>All recorded expenses</span></div>${cats.length?cats.map(x=>`<div style="margin:13px 0"><div class="split"><b style="font-size:12px">${esc(x.c)}</b><b style="font-size:12px">${money(x.v)}</b></div><div class="progress" style="margin-top:6px"><span style="width:${s.expense?x.v/s.expense*100:0}%"></span></div></div>`).join(''):empty('No expense data','Record expenses to see category analysis.')}</div><div class="card"><div class="section-title"><h2>Financial position</h2><span>Current recorded values</span></div><div class="list"><div class="list-row"><div class="list-main"><b>Total assets</b></div><div class="list-amount">${money(s.assets)}</div></div><div class="list-row"><div class="list-main"><b>Total liabilities</b></div><div class="list-amount negative">${money(s.liabilities)}</div></div><div class="list-row"><div class="list-main"><b>Net worth</b></div><div class="list-amount">${money(s.worth)}</div></div></div><div class="notice" style="margin-top:12px">Forecasting is a simple projection based on recorded cash flow. Investment values and manually entered asset valuations are not live market prices.</div></div></div>`}
+function documentsPage(){return `${pageHead('Document Library','Store financial documents and attach them to records.',`<button class="btn primary" data-add="documents">＋ Add document</button>`)}<div class="card table-card"><div class="toolbar"><input class="search" placeholder="Search document library..." data-search="documents"><span class="muted">${state.documents.length} documents</span></div>${state.documents.length?table(['Document','Category','Related record','Added','Actions'],state.documents.map(d=>`<tr><td><strong>${esc(d.name)}</strong><div class="muted">${esc(d.description||'')}</div></td><td>${esc(d.category||'Other')}</td><td>${esc(d.related||'—')}</td><td>${dateFmt(d.date||today())}</td><td><button class="btn small" data-open-doc="${d.id}">Open</button> <button class="btn small danger" data-delete="documents" data-id="${d.id}">×</button></td></tr>`).join('')):empty('Your document library is empty','Add invoices, confirmations, agreements, or other financial files.')}</div>`}
+function recoveryPage(){return `${pageHead('Recovery & Audit','Restore deleted records and review changes made in this device.',`<button class="btn" data-clear-audit>Clear audit history</button>`)}<div class="grid two-col"><div class="card"><div class="section-title"><h2>Recycle Bin</h2><span>${state.trash.length} deleted records</span></div>${state.trash.length?`<div class="list">${state.trash.map(x=>`<div class="list-row"><div class="list-main"><b>${esc(x.record.name||x.record.description||x.record.category||x.collection)}</b><small>${esc(x.collection)} · ${dateFmt(x.deletedAt.slice(0,10))}</small></div><button class="btn small" data-restore="${x.id}">Restore</button></div>`).join('')}</div>`:empty('Recycle Bin is empty','Deleted records will appear here until permanently removed.')}</div><div class="card"><div class="section-title"><h2>Audit history</h2><span>Recent changes</span></div>${state.audit.length?`<div class="list">${state.audit.slice(0,12).map(a=>`<div class="list-row"><div class="list-icon">${a.action==='Created'?'＋':a.action==='Updated'?'✎':'↶'}</div><div class="list-main"><b>${esc(a.action)} · ${esc(a.collection)}</b><small>${new Date(a.at).toLocaleString()}</small></div></div>`).join('')}</div>`:empty('No audit activity','Changes to your records will be listed here.')}</div></div>`}
+function settingsPage(){return `${pageHead('Settings & Backup','Manage preferences, local data, and application information.')}<div class="grid settings-grid"><div class="card"><div class="section-title"><h2>Preferences</h2><span>Local settings</span></div><div class="setting-row"><div><b>Base currency</b><small>Used for dashboard totals</small></div><select id="currencySetting"><option ${state.settings.currency==='PHP'?'selected':''}>PHP</option><option ${state.settings.currency==='USD'?'selected':''}>USD</option><option ${state.settings.currency==='EUR'?'selected':''}>EUR</option></select></div><div class="setting-row"><div><b>Financial month starts</b><small>15th through 14th of next month</small></div><input id="startDay" type="number" min="1" max="28" value="${state.settings.financialStart||15}" style="width:65px"></div><div class="setting-row"><div><b>Week starts</b><small>Calendar preference</small></div><select id="weekStart"><option ${state.settings.weekStart==='Sunday'?'selected':''}>Sunday</option><option ${state.settings.weekStart==='Monday'?'selected':''}>Monday</option></select></div><div class="setting-row"><div><b>Theme</b><small>Appearance</small></div><select id="themeSetting"><option value="light">Light</option><option value="dark">Dark (coming soon)</option></select></div><div class="form-group full" style="margin:12px 0"><label>Default receipt business / sender name</label><input id="receiptBusinessNameSetting" type="text" placeholder="Your business or personal name" value="${esc(state.settings.receiptBusinessName||'')}"></div><div class="form-group full" style="margin:12px 0"><label>Default receipt address</label><input id="receiptBusinessAddressSetting" type="text" placeholder="Business address (optional)" value="${esc(state.settings.receiptBusinessAddress||'')}"></div><div class="form-group full" style="margin:12px 0"><label>Receipt viewer URL (HTTPS)</label><input id="receiptViewerUrlSetting" type="url" placeholder="https://your-site.example/index.html" value="${esc(state.settings.receiptViewerUrl||'')}"><small class="muted">Host this app on HTTPS so another phone can scan the QR and open the formatted receipt. Leave blank to use the current HTTPS app address automatically.</small></div><div class="form-group full" style="margin:12px 0"><label>Supabase Project URL</label><input id="supabaseUrlSetting" type="url" placeholder="https://YOUR-PROJECT.supabase.co" value="${esc(state.settings.supabaseUrl||'')}"><small class="muted">Used only for publishing receipts. Personal financial records remain in this browser.</small></div><div class="form-group full" style="margin:12px 0"><label>Receipt publishing key</label><input id="supabasePublishKeySetting" type="password" placeholder="Enter the key configured as RECEIPT_PUBLISH_KEY" value="${esc(state.settings.supabasePublishKey||'')}"><small class="muted">This key is stored in this browser. Do not use it on a shared device. Never enter your Supabase service-role/secret key here.</small></div><button class="btn primary" id="saveSettings">Save preferences</button></div><div class="card"><div class="section-title"><h2>Backup & restore</h2><span>Manual only</span></div><p class="muted" style="font-size:11px">Export a copy of your financial records and document metadata. Keep backup files somewhere safe. Plain backups are not encrypted.</p><div style="display:grid;gap:9px"><button class="btn primary" data-export="json">↓ Export full backup (JSON)</button><label class="btn" style="text-align:center">↑ Restore backup<input type="file" id="restoreFile" accept="application/json,.json" hidden></label><button class="btn" data-export="csv">Export transactions (CSV)</button></div><div class="notice" style="margin-top:14px">Backups are user-initiated. Browser storage may be erased when site data is cleared or the app is removed.</div></div><div class="card"><div class="section-title"><h2>Data management</h2></div><div class="setting-row"><div><b>Records stored</b><small>Across all modules</small></div><strong>${collections.reduce((n,k)=>n+(Array.isArray(state[k])?state[k].length:0),0)}</strong></div><div class="setting-row"><div><b>Storage estimate</b><small>Browser-reported usage, when available</small></div><strong id="storageUsage">Checking…</strong></div><button class="btn" id="storageRequest">Request persistent storage</button><button class="btn danger" id="wipeData">Delete all local data</button></div><div class="card"><div class="section-title"><h2>About My Money</h2></div><div class="setting-row"><div><b>Version</b><small>Local-first personal finance manager</small></div><strong>0.6.0</strong></div><div class="setting-row"><div><b>Storage</b><small>IndexedDB with browser fallback</small></div><strong>On device</strong></div><div class="setting-row"><div><b>Offline</b><small>Service worker cache when hosted securely</small></div><strong>Supported</strong></div><div class="notice">Personal finance records stay local. Supabase is used only for receipts you explicitly publish. Device transfer and OCR are not yet enabled in this release.</div></div></div>`}
+const renderers={dashboard,transactions:transactionsPage,accounts:accountsPage,debts:debtsPage,receipt:receiptPage,reports:reportsPage,settings:settingsPage};
+function render(){let fn=renderers[activePage]||dashboard;$('#view').innerHTML=fn();let title=activePage==='accounts'?'Account':activePage==='reports'?'Report':activePage==='receipt'?'Printable Receipt':activePage==='debts'?'Debt Tracker':activePage==='settings'?'Settings':activePage[0].toUpperCase()+activePage.slice(1);$('#topTitle').textContent=title;$('#periodLabel').textContent='Financial period · '+financialPeriod();$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===activePage));if(activePage==='settings')estimateStorage();if(activePage==='receipt')updateReceiptPreview();}
+function go(page){activePage=page;render();window.scrollTo(0,0)}
+const field=(name,label,type='text',value='',opts={})=>`<div class="form-group ${opts.full?'full':''}"><label>${label}</label>${type==='select'?`<select name="${name}" ${opts.required?'required':''}>${opts.options.map(o=>{let a=['accountId','toAccountId','receiptAccountId'].includes(name)?state.accounts.find(x=>x.id===o):null,caption=a?a.name:o;return `<option value="${esc(o)}" ${o===value?'selected':''}>${esc(caption)}</option>`}).join('')}</select>`:type==='textarea'?`<textarea name="${name}" placeholder="${opts.placeholder||''}">${esc(value)}</textarea>`:`<input name="${name}" type="${type}" value="${esc(value)}" ${opts.required?'required':''} ${opts.step?'step="'+opts.step+'"':''} ${opts.min!==undefined?'min="'+opts.min+'"':''} placeholder="${opts.placeholder||''}">`}</div>`;
+const schemas={accounts:[['name','Account name','text'],['type','Account type','select','Bank',['Cash','Bank','E-wallet','Savings','Credit Card','Other']],['currency','Currency','select','PHP',['PHP','USD','EUR']],['openingBalance','Opening balance','number','0'],['institution','Bank / provider','text']],budgets:[['category','Category','text'],['amount','Monthly limit','number','0'],['rollover','Rollover','select','No',['No','Yes']]],jars:[['name','Jar name','text'],['balance','Starting balance','number','0'],['target','Optional target','number','0'],['accountId','Linked account','select','','']],goals:[['name','Goal name','text'],['target','Target amount','number','0'],['current','Current saved amount','number','0'],['deadline','Target date','date']],debts:[['name','Loan name','text'],['lender','Lender','text'],['principal','Original principal','number','0'],['balance','Outstanding balance','number','0'],['rate','Annual interest rate (%)','number','0'],['payment','Monthly payment','number','0'],['dueDate','Next due date','date']],cards:[['name','Card name','text'],['bank','Bank / issuer','text'],['limit','Credit limit','number','0'],['balance','Outstanding balance','number','0'],['closingDay','Statement closing day','number','20'],['dueDay','Payment due day','number','10'],['rate','Annual interest rate (%)','number','0']],bills:[['name','Bill / subscription','text'],['amount','Amount','number','0'],['dueDate','Next due date','date'],['frequency','Frequency','select','Monthly',['Weekly','Monthly','Quarterly','Yearly']],['status','Status','select','Upcoming',['Upcoming','Paid','Overdue']]],assets:[['name','Asset / investment name','text'],['type','Type','select','Investment',['Investment','Property','Vehicle','Cash equivalent','Other asset']],['purchasePrice','Purchase price','number','0'],['currentValue','Current estimated value','number','0'],['purchaseDate','Purchase date','date']],documents:[['name','Document name','text'],['category','Document category','select','Other',['Receipt','Invoice','Bank statement','Loan agreement','Payment confirmation','Other']],['description','Description','text'],['related','Related record','text'],['date','Document date','date'] ]};
+function openForm(key,id=null){let schema=schemas[key];if(!schema)return;let old=id?state[key].find(x=>x.id===id)||{}:{};let html='<div class="form-grid">';schema.forEach(([n,l,t,def,opts])=>{let value=old[n]??def??'';if(n==='accountId'){let options=['No linked account',...state.accounts.map(a=>a.name+'|'+a.id)];html+=field(n,l,'select',value, {options:options.map(o=>o.includes('|')?o.split('|')[1]:o)});return}if(t==='select'&&opts){html+=field(n,l,t,value,{options:opts});}else html+=field(n,l,t,value,{step:t==='number'?'0.01':undefined});});if(key==='documents')html+=`<div class="form-group full"><label>Attach file</label><input type="file" id="docFile" accept="image/*,.pdf,.doc,.docx,.xlsx,.csv"></div>`;html+='</div>';showModal(id?'Edit record':'Add '+key,html,async()=>{let form=$('#modalBody'),data={};schema.forEach(([n,l,t])=>{let el=form.querySelector(`[name="${n}"]`);if(el)data[n]=t==='number'?num(el.value):el.value});if(key==='jars'){let a=form.querySelector('[name="accountId"]')?.value;data.accountId=a||null;}if(key==='documents'){let file=$('#docFile')?.files[0];if(file){data.fileName=file.name;data.fileType=file.type;data.fileSize=file.size;data.fileData=await readFile(file)}}await saveCollection(key,{...old,...data},id?'update':'create');closeModal();toast('Saved successfully')})}
+function readFile(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+function showModal(title,body,onSave){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('show');modalSaveFn=onSave}
+function closeModal(){$('#modal').classList.remove('show');modalSaveFn=null}
+function newTransaction(){let accountOptions=state.accounts.map(a=>a.name+'|'+a.id);let body=`<div class="notice">Transfers between accounts are not counted as income or expenses. Currency conversion and historical exchange rates are planned for a later release; this first release records the transaction currency as entered.</div><div class="form-grid">${field('type','Transaction type','select','expense',{options:['expense','income','transfer','deposit','withdrawal']})}${field('date','Date','date',today())}${field('description','Description','text','','',{full:true})}${field('amount','Amount','number','0')}${field('currency','Currency','select','PHP',{options:['PHP','USD','EUR']})}${field('category','Category','text','Other Expense')}${field('accountId','From / source account','select','',{options:['',...accountOptions.map(x=>x.split('|')[1]) ]})}${field('toAccountId','To account (for transfer)','select','',{options:['',...accountOptions.map(x=>x.split('|')[1]) ]})}${field('tags','Tags (comma separated)','text','','',{full:true})}${field('notes','Notes','textarea','','',{full:true})}</div>`;showModal('Add transaction',body,async()=>{let f=$('#modalBody'),get=n=>f.querySelector(`[name="${n}"]`)?.value||'',type=get('type'),accountId=get('accountId'),toAccountId=get('toAccountId');if(!get('amount')||num(get('amount'))<=0){toast('Enter an amount greater than zero');return}if(!accountId){toast('Select a source account');return}if(type==='transfer'&&(!toAccountId||toAccountId===accountId)){toast('Choose a different destination account');return}let tx={type,date:get('date')||today(),description:get('description'),amount:num(get('amount')),currency:get('currency')||'PHP',category:get('category')|| (type==='income'?'Other Income':'Other Expense'),accountId,toAccountId:type==='transfer'?toAccountId:null,tags:get('tags').split(',').map(x=>x.trim()).filter(Boolean),notes:get('notes')};await saveCollection('transactions',tx);closeModal();toast('Transaction saved')})}
+function showActionForm(title,fields,save){let body='<div class="form-grid">'+fields+'</div>';showModal(title,body,async()=>{let f=$('#modalBody'),obj={};f.querySelectorAll('[name]').forEach(el=>obj[el.name]=el.type==='number'?num(el.value):el.value);await save(obj)})}
+function jarAction(kind,id){let j=state.jars.find(x=>x.id===id);if(!j)return;let isAdd=kind==='contribute';showActionForm(isAdd?'Add to savings jar':'Withdraw from savings jar',field('amount','Amount','number','0')+field('accountId',isAdd?'Source account':'Destination account','select','',{options:['',...state.accounts.map(a=>a.id)]}),async o=>{if(o.amount<=0){toast('Enter a valid amount');return}if(isAdd&&j.accountId){let acc=state.accounts.find(a=>a.id===j.accountId);if(!acc||accountBalance(acc)<o.amount){toast('Insufficient linked account balance');return}}j.balance=Math.max(0,num(j.balance)+(isAdd?o.amount:-o.amount));if(!isAdd&&o.amount>num(j.balance)+o.amount){toast('Withdrawal exceeds jar balance');return}await persist('jars');audit('jars',j.id,isAdd?'Contribution':'Withdrawal',null,{amount:o.amount});await persist('audit');closeModal();render();toast('Jar updated')})}
+function payDebt(id){let d=state.debts.find(x=>x.id===id);if(!d)return;let accountOptions=['',...state.accounts.map(a=>a.id)];showActionForm('Record loan payment',field('amount','Total payment','number','0')+field('principal','Principal portion','number','0')+field('interest','Interest portion','number','0')+field('fees','Fees','number','0')+field('date','Payment date','date',today())+field('accountId','Pay from account','select','',{options:accountOptions}),async o=>{let allocated=num(o.principal)+num(o.interest)+num(o.fees),account=state.accounts.find(a=>a.id===o.accountId);if(o.amount<=0||Math.abs(allocated-num(o.amount))>0.01){toast('Principal, interest, and fees must equal the total payment');return}if(!account){toast('Choose the account used to pay this loan');return}if(accountBalance(account)<num(o.amount)){toast('The selected account does not have enough balance');return}if(num(o.principal)>num(d.balance)+0.01){toast('Principal payment cannot exceed the outstanding balance');return}d.balance=Math.max(0,num(d.balance)-num(o.principal));d.paymentHistory=Array.isArray(d.paymentHistory)?d.paymentHistory:[];d.paymentHistory.unshift({date:o.date||today(),amount:num(o.amount),principal:num(o.principal),interest:num(o.interest),fees:num(o.fees),accountId:o.accountId});await persist('debts');audit('debts',d.id,'Payment recorded',null,d.paymentHistory[0]);await persist('audit');await saveCollection('transactions',{type:'expense',date:o.date||today(),description:'Loan payment · '+d.name,amount:num(o.amount),currency:account.currency||'PHP',category:'Debt payment',accountId:o.accountId,notes:`Principal ${num(o.principal)}; interest ${num(o.interest)}; fees ${num(o.fees)}`});closeModal();render();toast('Loan payment recorded')})}
+
+function cardPayment(id){let c=state.cards.find(x=>x.id===id);if(!c)return;showActionForm('Record credit card payment',field('amount','Payment amount','number','0')+field('date','Payment date','date',today())+field('accountId','Pay from account','select','',{options:['',...state.accounts.map(a=>a.id)]}),async o=>{if(o.amount<=0||o.amount>num(c.balance)){toast('Enter a valid payment amount');return}c.balance-=o.amount;await persist('cards');await saveCollection('transactions',{type:'transfer',date:o.date,description:'Credit card payment · '+c.name,amount:o.amount,currency:'PHP',category:'Credit card payment',accountId:o.accountId,toAccountId:null,notes:'Credit card liability reduced'});closeModal();render()})}
+function receiptItems(){return $$('#receiptItems .receipt-item').map(row=>({description:row.querySelector('[data-item-desc]')?.value.trim()||'',quantity:num(row.querySelector('[data-item-qty]')?.value)||1,unitPrice:num(row.querySelector('[data-item-price]')?.value)})).filter(x=>x.description||x.unitPrice>0)}
+function receiptValues(){let v=n=>document.querySelector(`[name="${n}"]`)?.value||'';let items=receiptItems(),subtotal=items.reduce((sum,x)=>sum+x.quantity*x.unitPrice,0),discount=num(v('receiptDiscount')),tax=num(v('receiptTax')),amount=Math.max(0,subtotal-discount+tax),account=state.accounts.find(a=>a.id===v('receiptAccountId'));return {id:v('receiptId')||undefined,sourceTransactionId:v('receiptSourceTransactionId')||undefined,type:v('receiptType')||'income',business:v('receiptBusiness')||state.settings.receiptBusinessName||'',address:v('receiptAddress')||state.settings.receiptBusinessAddress||'',number:v('receiptNumber')||('RC-'+Date.now().toString().slice(-8)),date:v('receiptDate')||today(),customer:v('receiptCustomer'),items,description:items.map(x=>x.description).join(', ')||'Payment',subtotal,discount,tax,amount,payment:v('receiptPayment')||'Cash',accountId:v('receiptAccountId')||'',currency:account?.currency||state.settings.currency||'PHP',category:v('receiptCategory')||(v('receiptType')==='expense'?'Other Expense':'Other Income'),notes:v('receiptNotes')}}
+function receiptQrPayload(r){let data={a:'MM',v:2,t:r.type==='expense'?'expense':'income',b:r.business||'',d:r.address||'',n:r.number||'',dt:r.date||'',c:r.customer||'',i:(r.items||[]).map(x=>[x.description||'',num(x.quantity)||1,num(x.unitPrice)]),s:num(r.subtotal),x:num(r.discount),y:num(r.tax),z:num(r.amount),p:r.payment||'',m:r.currency||state.settings.currency||'PHP',o:r.notes||''};let configured=(state.settings.receiptViewerUrl||'').trim();let base=configured||(location.protocol==='https:'?location.origin+location.pathname:'');if(!base||!/^https:\/\//i.test(base))return '';base=base.replace(/#.*$/,'');let encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return base+'#receipt='+encoded}
+function qrSvg(text){if(!text)return '<div style="width:112px;height:112px;border:1px dashed #b8c5d3;display:grid;place-items:center;padding:9px;text-align:center;font-size:9px;color:#64748b">Set an HTTPS receipt viewer URL in Settings to enable scan-to-view.</div>';try{let qr=new window.MoneyQRCode(0,window.MoneyQRECC.L);qr.addData(text);qr.make();let n=qr.getModuleCount(),quiet=4,path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+quiet} ${y+quiet}h1v1h-1z`;let size=n+quiet*2;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="220" height="220" shape-rendering="crispEdges" role="img" aria-label="Scan to open formatted receipt"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="#111"/></svg>`}catch(e){return '<small>Receipt link is too long for a QR code. Reduce the number of long item descriptions.</small>'}}
+function updateReceiptPreview(){let r=receiptValues(),set=(id,val)=>{let e=document.getElementById(id);if(e)e.textContent=val||'—'};set('rpBusiness',r.business||'YOUR BUSINESS');set('rpAddress',r.address||'Business address');set('rpTitle',r.type==='expense'?'EXPENSE PAYMENT RECORD':'INCOME RECEIPT');set('rpNumber','Receipt No. '+r.number);set('rpDate',dateFmt(r.date));set('rpPartyLabel',r.type==='expense'?'Paid to':'Received from');set('rpCustomer',r.customer);set('rpSubtotal',money(r.subtotal));set('rpDiscount',money(r.discount));set('rpTax',money(r.tax));set('rpTotalLabel',r.type==='expense'?'TOTAL PAID':'TOTAL RECEIVED');set('rpAmount',money(r.amount));set('rpPayment',r.payment);set('rpNotes',r.notes);set('receiptTotal',money(r.amount));let items=$('#rpItems');if(items)items.innerHTML=r.items.length?r.items.map(x=>`<div class="split" style="font-size:11px;padding:3px 0;gap:8px"><span>${esc(x.description)} <small>(${x.quantity} × ${money(x.unitPrice)})</small></span><b>${money(x.quantity*x.unitPrice)}</b></div>`).join(''):'<div style="font-size:11px">No line items</div>';let payload=activePublishedUrl||receiptQrPayload(r),qr=$('#rpQr');if(qr)qr.innerHTML=qrSvg(payload);let link=$('#rpQrLink');if(link){if(payload){link.href=payload;link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}}}
+function printReceipt(){updateReceiptPreview();window.print()}
+async function saveReceipt(){let r=receiptValues();if(!r.business||!r.items.length||r.amount<=0){toast('Enter business name and at least one valid item');return}let saved=await saveCollection('receipts',r,r.id?'update':'create');if(saved.sourceTransactionId){let tx=state.transactions.find(t=>t.id===saved.sourceTransactionId);if(tx){tx.receiptId=saved.id;saved.linkedTransactionId=tx.id;await persist('transactions');await persist('receipts')}}loadReceipt(saved.id);toast('Receipt saved')}
+async function saveReceiptAndTransaction(){let r=receiptValues();if(!r.business||!r.items.length||r.amount<=0){toast('Enter business name and at least one valid item');return}if(r.sourceTransactionId){await saveReceipt();return}let saved=await saveCollection('receipts',r,r.id?'update':'create');if(saved.linkedTransactionId){toast('This receipt is already linked to a transaction');loadReceipt(saved.id);return}let account=state.accounts.find(a=>a.id===r.accountId);if(!account){toast('Select an account before creating the linked transaction');loadReceipt(saved.id);return}let tx=await saveCollection('transactions',{type:r.type,date:r.date,description:(r.type==='expense'?'Receipt payment · ':'Receipt income · ')+(r.customer||r.number),amount:r.amount,currency:account.currency||'PHP',category:r.category,accountId:r.accountId,notes:`Receipt ${r.number}; payment ${r.payment}`,receiptId:saved.id});saved.linkedTransactionId=tx.id;await persist('receipts');render();loadReceipt(saved.id);toast('Receipt and linked transaction saved')}
+async function publishCurrentReceipt(){let r=receiptValues();if(!r.id){toast('Save the receipt first, then publish it');return}let saved=state.receipts.find(x=>x.id===r.id);if(!saved){toast('Save the receipt first');return}let project=(state.settings.supabaseUrl||'').trim().replace(/\/$/,'');let key=(state.settings.supabasePublishKey||'').trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(project)||!key){toast('Add your Supabase Project URL and publishing key in Settings');return}try{let res=await fetch(project+'/functions/v1/receipt',{method:'POST',headers:{'Content-Type':'application/json','x-publish-key':key},body:JSON.stringify({receipt:{type:saved.type,business:saved.business,address:saved.address,number:saved.number,date:saved.date,customer:saved.customer,items:saved.items,subtotal:saved.subtotal,discount:saved.discount,tax:saved.tax,total:saved.amount,payment:saved.payment,currency:saved.currency,notes:saved.notes}})});let data=await res.json();if(!res.ok)throw new Error(data.error||'Publish failed');saved.publicUrl=data.url;await persist('receipts');activePublishedUrl=data.url;updateReceiptPreview();toast('Receipt published. QR now opens the online receipt.')}catch(e){toast('Could not publish: '+e.message)}}
+function loadTransactionIntoReceipt(){let id=$('#receiptSourceTransaction')?.value;if(!id){toast('Choose an income or expense transaction first');return}let tx=state.transactions.find(t=>t.id===id);if(!tx)return;if(tx.receiptId){let existing=state.receipts.find(r=>r.id===tx.receiptId);if(existing){loadReceipt(existing.id);toast('This transaction already has a receipt. Loaded it for editing.');return}}let account=state.accounts.find(a=>a.id===tx.accountId);let map={receiptId:'',receiptSourceTransactionId:tx.id,receiptType:tx.type,receiptNumber:'RC-'+Date.now().toString().slice(-8),receiptBusiness:state.settings.receiptBusinessName||'',receiptAddress:state.settings.receiptBusinessAddress||'',receiptDate:tx.date||today(),receiptCustomer:tx.party||tx.customer||tx.payee||tx.description||'',receiptPayment:tx.paymentMethod|| (account?.type==='Cash'?'Cash':account?.type==='Credit Card'?'Card':account?.type==='E-wallet'&&['GCash','Maya'].includes(account?.name)?account.name:account?'Bank transfer':'Cash'),receiptAccountId:tx.accountId||'',receiptCategory:tx.category|| (tx.type==='expense'?'Other Expense':'Other Income'),receiptDiscount:'0',receiptTax:'0',receiptNotes:tx.notes||''};Object.entries(map).forEach(([k,v])=>{let el=document.querySelector(`[name="${k}"]`);if(el)el.value=v??''});let wrap=$('#receiptItems');if(wrap){wrap.innerHTML='';addReceiptItem({description:tx.description||tx.category||'Transaction',quantity:1,unitPrice:num(tx.amount)})}updateReceiptPreview();toast('Receipt details loaded from transaction. Add business / party details if needed, then save.')}
+function loadReceipt(id){let r=state.receipts.find(x=>x.id===id);if(!r)return;activePublishedUrl=r.publicUrl||'';let map={receiptId:r.id,receiptSourceTransactionId:r.sourceTransactionId||'',receiptType:r.type||'income',receiptBusiness:r.business,receiptAddress:r.address,receiptNumber:r.number,receiptDate:r.date,receiptCustomer:r.customer,receiptPayment:r.payment,receiptAccountId:r.accountId||'',receiptCategory:r.category,receiptDiscount:r.discount,receiptTax:r.tax,receiptNotes:r.notes};Object.entries(map).forEach(([k,v])=>{let e=document.querySelector(`[name="${k}"]`);if(e)e.value=v??''});let wrap=$('#receiptItems');if(wrap){wrap.innerHTML='';(r.items?.length?r.items:[{description:r.description||'',quantity:1,unitPrice:r.amount||0}]).forEach(x=>addReceiptItem(x))}updateReceiptPreview();toast('Receipt loaded')}
+function showSharedReceipt(){if(!location.hash.startsWith('#receipt='))return;try{let token=location.hash.slice(9).replace(/-/g,'+').replace(/_/g,'/');while(token.length%4)token+='=';let raw=atob(token),json=decodeURIComponent(Array.from(raw,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0')).join('')),r=JSON.parse(json);if(r.a==='MM'&&r.v===2)r={app:'My Money',version:2,type:r.t,business:r.b,address:r.d,number:r.n,date:r.dt,customer:r.c,items:(r.i||[]).map(x=>({description:x[0],quantity:x[1],unitPrice:x[2]})),subtotal:r.s,discount:r.x,tax:r.y,total:r.z,payment:r.p,currency:r.m,notes:r.o};if(r.app!=='My Money'||![1,2].includes(r.version))throw new Error('Invalid receipt');document.body.classList.add('shared-receipt-mode');$('#view').innerHTML=`<div class="card" style="max-width:560px;margin:24px auto;padding:26px"><div style="text-align:center;border-bottom:1px dashed #aab3bd;padding-bottom:16px"><h1 style="margin:0 0 5px">${esc(r.business||'Receipt')}</h1><div class="muted">${esc(r.address||'')}</div><h2 style="letter-spacing:1px;margin:18px 0 5px">${r.type==='expense'?'EXPENSE PAYMENT RECORD':'INCOME RECEIPT'}</h2><div class="muted">Receipt No. ${esc(r.number||'—')}</div></div><div style="padding:16px 0;border-bottom:1px dashed #aab3bd"><div class="split"><span>Date</span><b>${esc(dateFmt(r.date))}</b></div><div class="split" style="margin-top:8px"><span>${r.type==='expense'?'Paid to':'Received from'}</span><b>${esc(r.customer||'—')}</b></div></div><div style="padding:14px 0">${(r.items||[]).map(x=>`<div class="split" style="padding:6px 0;gap:10px"><span>${esc(x.description)} <small class="muted">(${num(x.quantity)} × ${money(x.unitPrice)})</small></span><b>${money(num(x.quantity)*num(x.unitPrice),r.currency||'PHP')}</b></div>`).join('')}</div><div class="split" style="padding:6px 0"><span>Subtotal</span><b>${money(r.subtotal,r.currency||'PHP')}</b></div><div class="split" style="padding:6px 0"><span>Discount</span><b>${money(r.discount,r.currency||'PHP')}</b></div><div class="split" style="padding:6px 0"><span>Tax / charges</span><b>${money(r.tax,r.currency||'PHP')}</b></div><div class="split" style="border-top:1px dashed #aab3bd;border-bottom:1px dashed #aab3bd;padding:15px 0;margin-top:8px"><b>${r.type==='expense'?'TOTAL PAID':'TOTAL RECEIVED'}</b><strong style="font-size:24px">${money(r.total,r.currency||'PHP')}</strong></div><div class="split" style="padding:12px 0"><span>Payment method</span><b>${esc(r.payment||'—')}</b></div>${r.notes?`<p class="muted" style="white-space:pre-wrap">${esc(r.notes)}</p>`:''}<div class="notice" style="margin-top:18px">This is a read-only receipt copy opened from its QR code. It is not an online payment verification or proof of settlement.</div><div style="text-align:center"><button class="btn primary" onclick="window.print()">Print receipt</button></div></div>`;$('#topTitle').textContent='Shared receipt';}catch(e){document.body.classList.add('shared-receipt-mode');$('#view').innerHTML=`<div class="card">This receipt QR code could not be read. Please ask the sender for a new copy.</div>`}}
+function addReceiptItem(item={description:'',quantity:1,unitPrice:0}){let wrap=$('#receiptItems');if(!wrap)return;let row=document.createElement('div');row.className='receipt-item form-grid';row.style.cssText='padding:10px 0;border-bottom:1px solid var(--line)';row.innerHTML=`<div class="form-group full"><label>Item / description</label><input data-item-desc placeholder="Product or service" value="${esc(item.description)}"></div><div class="form-group"><label>Quantity</label><input data-item-qty type="number" min="0.01" step="0.01" value="${num(item.quantity)||1}"></div><div class="form-group"><label>Unit price</label><input data-item-price type="number" min="0" step="0.01" value="${num(item.unitPrice)}"></div><div class="form-group full"><button type="button" class="btn small danger" data-action="remove-receipt-item">Remove item</button></div>`;wrap.appendChild(row);updateReceiptPreview()}
+
+function exportJSON(){let data={app:'My Money',version:'0.5.0',exportedAt:new Date().toISOString(),data:state};download('my-money-backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json')}
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportCSV(){let cols=['date','type','description','category','amount','currency','accountId','toAccountId','notes'];let csv=[cols.join(','),...state.transactions.map(t=>cols.map(c=>'"'+String(t[c]??'').replaceAll('"','""')+'"').join(','))].join('\n');download('my-money-transactions-'+today()+'.csv',csv,'text/csv')}
+async function importBackup(file){try{let obj=JSON.parse(await file.text()),data=obj.data||obj;if(!data||!Array.isArray(data.transactions)||!Array.isArray(data.accounts))throw Error('Invalid backup format');if(!confirm('Restore this backup? Existing local data will be replaced.'))return;for(let k of collections)if(k in data){state[k]=data[k];await persist(k)}if(data.settings)state.settings=data.settings;await persist('settings');render();toast('Backup restored')}catch(e){toast('Could not restore: '+e.message)}}
+async function estimateStorage(){if(navigator.storage?.estimate){let x=await navigator.storage.estimate();$('#storageUsage').textContent=x.usage?`${(x.usage/1048576).toFixed(1)} MB`:'Not available'}else $('#storageUsage').textContent='Unavailable'}
+function bind(){document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page){go(b.dataset.page);return}if(b.dataset.action==='new-transaction'){newTransaction();return}if(b.dataset.action==='print-receipt'){printReceipt();return}if(b.dataset.action==='save-receipt'){saveReceipt();return}if(b.dataset.action==='save-receipt-transaction'){saveReceiptAndTransaction();return}if(b.dataset.action==='publish-receipt'){publishCurrentReceipt();return}if(b.dataset.action==='load-transaction-receipt'){loadTransactionIntoReceipt();return}if(b.dataset.action==='add-receipt-item'){addReceiptItem();return}if(b.dataset.action==='remove-receipt-item'){b.closest('.receipt-item')?.remove();updateReceiptPreview();return}if(b.dataset.action==='clear-receipt'){activePublishedUrl='';document.querySelectorAll('#view [name^="receipt"]').forEach(e=>e.value='');let w=$('#receiptItems');if(w){w.innerHTML='';addReceiptItem()}updateReceiptPreview();return}if(b.dataset.receiptLoad){loadReceipt(b.dataset.receiptLoad);return}if(b.dataset.add){openForm(b.dataset.add);return}if(b.dataset.edit){openForm(b.dataset.edit,b.dataset.id);return}if(b.dataset.delete){if(confirm('Move this record to the Recycle Bin?'))removeRecord(b.dataset.delete,b.dataset.id);return}if(b.dataset.jar){jarAction(b.dataset.jar,b.dataset.id);return}if(b.dataset.payDebt){payDebt(b.dataset.payDebt);return}if(b.dataset.cardPayment){cardPayment(b.dataset.cardPayment);return}if(b.dataset.paid){let bill=state.bills.find(x=>x.id===b.dataset.paid);if(bill){bill.status='Paid';await persist('bills');audit('bills',bill.id,'Marked paid',null,bill);await persist('audit');render();toast('Bill marked paid')}return}if(b.dataset.restore){restoreTrash(b.dataset.restore);return}if(b.dataset.export==='json'){exportJSON();return}if(b.dataset.export==='csv'){exportCSV();return}if(b.hasAttribute('data-clear-audit')){if(confirm('Clear audit history? This cannot be undone.')){state.audit=[];await persist('audit');render()}return}if(b.id==='saveSettings'){state.settings.currency=$('#currencySetting').value;state.settings.financialStart=Math.max(1,Math.min(28,num($('#startDay').value)||15));state.settings.weekStart=$('#weekStart').value;state.settings.theme=$('#themeSetting').value;state.settings.receiptViewerUrl=$('#receiptViewerUrlSetting')?.value.trim()||'';state.settings.receiptBusinessName=$('#receiptBusinessNameSetting')?.value.trim()||'';state.settings.receiptBusinessAddress=$('#receiptBusinessAddressSetting')?.value.trim()||'';state.settings.supabaseUrl=$('#supabaseUrlSetting')?.value.trim()||'';state.settings.supabasePublishKey=$('#supabasePublishKeySetting')?.value.trim()||'';await persist('settings');render();toast('Preferences saved');return}if(b.id==='storageRequest'){if(navigator.storage?.persist){let ok=await navigator.storage.persist();toast(ok?'Persistent storage granted by browser':'Browser did not grant persistent storage')}else toast('Persistent storage is not supported by this browser');return}if(b.id==='wipeData'){if(confirm('Permanently delete ALL My Money data from this browser? Export a backup first.')){if(db){db.close();indexedDB.deleteDatabase(DB_NAME)}localStorage.removeItem('my-money-data');location.reload()}return}});
+$('#modalClose').onclick=closeModal;$('#modalCancel').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});$('#modalSave').onclick=()=>modalSaveFn?.();document.addEventListener('change',e=>{if(e.target.id==='restoreFile'&&e.target.files[0])importBackup(e.target.files[0]);if(e.target.id==='txType'||e.target.id==='txFrom'||e.target.id==='txTo')filterTransactions()});document.addEventListener('input',e=>{if(e.target.dataset.search==='transactions')filterTransactions();else if(e.target.dataset.search){let q=e.target.value.toLowerCase(),key=e.target.dataset.search;$$(`#view tbody tr`).forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')}if(e.target.name?.startsWith('receipt')||e.target.matches('[data-item-desc],[data-item-qty],[data-item-price]'))updateReceiptPreview()})}
+function filterTransactions(){let q=$('[data-search="transactions"]')?.value.toLowerCase()||'',type=$('#txType')?.value||'',from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';let items=state.transactions.filter(t=>(!q||[t.description,t.category,(t.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))&&(!type||t.type===type)&&(!from||t.date>=from)&&(!to||t.date<=to));$('#txTable').innerHTML=items.length?table(['Date','Description','Account','Type','Amount','Actions'],transactionRows(items)):empty('No matching transactions','Try changing your search or filters.')}
+async function init(){await load();bind();render();showSharedReceipt();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+init();
+})();
+</script>
+</body></html>
